@@ -4,3 +4,8 @@ ffmpeg-python
 rich
 tqdm
 torch
+gradio
+pyinstaller
+huggingface_hub
+requests
+psutil

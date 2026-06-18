@@ -4,18 +4,27 @@ from rich.console import Console
 from src.utils import ensure_directories, check_ffmpeg, get_device_info, clear_temp_folder
 from src.audio_extractor import extract_audio
 from src.transcriber import transcribe_audio
-from src.srt_writer import write_srt
+from src.format_writer import write_subtitles
 
 console = Console()
 
 def main():
     console.print("=================================", style="bold cyan")
-    console.print(" Local SRT Generator", style="bold cyan")
+    console.print(" OpenSubtitleAI CLI", style="bold cyan")
     console.print("=================================\n", style="bold cyan")
 
     # Initialization
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    models_dir, temp_dir, outputs_dir = ensure_directories(base_dir)
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    # For PyInstaller compatibility, get the true root dir
+    if getattr(sys, 'frozen', False):
+        base_dir = os.path.dirname(sys.executable)
+    else:
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+
+    models_dir = os.path.join(base_dir, "models", "whisper")
+    temp_dir = os.path.join(base_dir, "temp")
+    os.makedirs(models_dir, exist_ok=True)
+    os.makedirs(temp_dir, exist_ok=True)
 
     if not check_ffmpeg():
         sys.exit(1)
@@ -35,7 +44,7 @@ def main():
     video_name, _ = os.path.splitext(video_basename)
     
     temp_audio_path = os.path.join(temp_dir, f"{video_name}.wav")
-    output_srt_path = os.path.join(video_dir, f"{video_name}.srt")
+    base_output_path = os.path.join(video_dir, video_name)
     
     console.print("\n[bold cyan]--- Processing Begins ---[/bold cyan]")
     
@@ -51,21 +60,20 @@ def main():
         clear_temp_folder(temp_dir)
         sys.exit(1)
         
-    # Step 3: Write SRT
-    # segments is a generator. It needs to be consumed to write SRT and download model.
-    # The actual processing happens when we iterate over it.
-    success = write_srt(segments, output_srt_path)
+    # Step 3: Write Subtitles
+    output_files = write_subtitles(segments, base_output_path, formats=["srt", "vtt", "txt", "json"])
     
     # Step 4: Cleanup
     clear_temp_folder(temp_dir)
     
-    if success:
+    if output_files:
         console.print("\n=================================", style="bold green")
         console.print(" Transcription Complete", style="bold green")
         console.print("=================================\n", style="bold green")
-        console.print(f"SRT saved to:\n[bold]{output_srt_path}[/bold]")
+        for f in output_files:
+            console.print(f"Saved: [bold]{f}[/bold]")
     else:
-        console.print("\n[red]Failed to generate SRT.[/red]")
+        console.print("\n[red]Failed to generate Subtitles.[/red]")
 
 if __name__ == "__main__":
     try:

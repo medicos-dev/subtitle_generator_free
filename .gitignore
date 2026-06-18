@@ -1,0 +1,36 @@
+# Virtual Environments
+venv/
+env/
+.env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Application Specific
+logs/
+temp/
+cache/
+build/
+dist/
+releases/
+models/
+runtime/
+outputs/
+llm/
+third_party/
+*.spec
+*.exe
+*.zip
+*.srt
+*.vtt
+*.txt
+*.json
+!requirements.txt
+!README.md
+!LICENSE
+
+# OS Files
+.DS_Store
+Thumbs.db
