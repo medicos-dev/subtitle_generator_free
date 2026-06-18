@@ -1,0 +1,18 @@
+# Project Overview
+Goal: Transform Local_SRT_Generator into "OpenSubtitleAI", a professional open-source project with a Gradio GUI, multiple export formats, auto-FFmpeg handling, PyInstaller release scripts, and SEO-optimized GitHub structure.
+Tech Stack: Python, Faster-Whisper, FFmpeg, PyTorch, Gradio, PyInstaller.
+
+# Current Progress
+- Phase 1 (CLI Tool) completed.
+- Received requirements for Phase 2 (Open Source Productization Upgrade).
+- Preparing implementation plan.
+
+# Active State
+- Planning the architecture, GUI integration, FFmpeg auto-download, and PyInstaller pipeline for OpenSubtitleAI.
+
+# Next Steps
+- Write and submit implementation plan for Phase 2.
+- Wait for user approval.
+
+# Known Issues/Technical Debt
+- Need to switch from manual FFmpeg installation to automatic downloading/packaging.

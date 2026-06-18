@@ -1,0 +1,6 @@
+faster-whisper
+ctranslate2
+ffmpeg-python
+rich
+tqdm
+torch
